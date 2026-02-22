@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pit Stars Playground — Business Plan Master Index</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --pumpkin: #E8772A;
+            --sky-blue: #4AAFE0;
+            --lobster-pink: #E84D6D;
+            --school-bus-yellow: #F5C623;
+            --pitch-black: #1A1A1A;
+            --cream: #FFF8F0;
+            --sand: #F2E6D4;
+            --card-white: #FFFFFF;
+            --text: #2A2A2A;
+            --text-muted: #6B6B6B;
+            --border: #E8E2DA;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        
+        .hero {
+            background: var(--pitch-black);
+            color: white;
+            padding: 8rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(232, 119, 42, 0.15) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #E8772A 0%, #E84D6D 50%, #F5C623 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        
+        .intro {
+            background: white;
+            border: 2px solid var(--pumpkin);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        
+        .intro h2 {
+            font-family: 'DM Serif Display', serif;
+            color: var(--pumpkin);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .intro p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .section-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            border-color: var(--pumpkin);
+        }
+        
+        .section-number {
+            display: inline-block;
+            background: var(--pumpkin);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 3rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--pitch-black);
+        }
+        
+        .section-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .section-meta {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        footer {
+            background: var(--pitch-black);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+        
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Pit Stars Playground</h1>
+        <p class="subtitle">Complete Founder's Business Plan & Execution Playbook</p>
+        <div class="badge">Calgary, Alberta — 2026 Launch</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="intro">
+        <h2>Welcome to Your Execution Playbook</h2>
+        <p>This business plan is organized into three comprehensive documents covering all 15 critical sections required to launch Pit Stars Playground. Each section contains detailed calculations, supplier contacts, step-by-step procedures, and decision frameworks.</p>
+        <p><strong>Total Content:</strong> 8,000+ words of actionable guidance | <strong>Format:</strong> Professional HTML with full design system | <strong>Status:</strong> Ready for lender submission</p>
+        <p style="margin-top: 1.5rem; padding: 1rem; background: var(--sand); border-radius: 10px;"><strong>📋 How to Use:</strong> Click each section below to open the detailed plan. Start with Part 1 (Sections 1-5) and work sequentially. Print or save as PDF for offline reference.</p>
+    </div>
+
+    <div class="section-grid">
+        <a href="pit_stars_part_1_sections_1_5.html" class="section-card">
+            <div class="section-number">Part 1</div>
+            <h3>Sections 1–5: Foundation & Market</h3>
+            <p>Executive Summary, Market Validation Framework, Site Selection Execution Plan, Regulatory Compliance Checklist, and Sand Engineering & Safety System.</p>
+            <div class="section-meta">📄 Sections 1–5 | Essential startup foundation</div>
+        </a>
+
+        <a href="pit_stars_part_2_sections_6_10.html" class="section-card">
+            <div class="section-number">Part 2</div>
+            <h3>Sections 6–10: Build & Operations</h3>
+            <p>RC Track & Arcade, Build-Out Execution, Staffing Model, Fundraising & Capital Strategy, and Revenue Model & Unit Economics.</p>
+            <div class="section-meta">📄 Sections 6–10 | Operational infrastructure</div>
+        </a>
+
+        <a href="pit_stars_part_3_sections_11_15.html" class="section-card">
+            <div class="section-number">Part 3</div>
+            <h3>Sections 11–15: Launch & Growth</h3>
+            <p>Tech Stack Implementation, 90-Day Marketing Launch, Risk Matrix & Mitigation, 12-Month Execution Timeline, and GO/NO-GO Framework.</p>
+            <div class="section-meta">📄 Sections 11–15 | Launch strategy & decision gates</div>
+        </a>
+    </div>
+
+    <div class="intro" style="margin-top: 4rem; border-color: var(--sky-blue);">
+        <h2>Document Structure</h2>
+        <p><strong>Each section includes:</strong></p>
+        <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+            <li style="margin-bottom: 0.5rem;">✓ Step-by-step action procedures</li>
+            <li style="margin-bottom: 0.5rem;">✓ Real supplier contacts with phone numbers and websites</li>
+            <li style="margin-bottom: 0.5rem;">✓ Financial calculations with formulas shown</li>
+            <li style="margin-bottom: 0.5rem;">✓ Decision checkpoints and GO/NO-GO gates</li>
+            <li style="margin-bottom: 0.5rem;">✓ Industry benchmarks and target ratios</li>
+            <li style="margin-bottom: 0.5rem;">✓ Template emails, scripts, and checklists</li>
+        </ul>
+        <p style="margin-top: 1.5rem;"><strong>Critical First Steps:</strong> Start with Part 1, Section 2 (Market Validation) to confirm demand, then proceed to Section 9 (Fundraising) to secure your $80,000 personal equity before approaching lenders.</p>
+    </div>
+</div>
+
+<footer>
+    <p>Pit Stars Playground — Proprietary Business Plan</p>
+    <p style="margin-top: 0.5rem;">Created February 2026 | Calgary, Alberta</p>
+</footer>
+
+</body>
+</html>
